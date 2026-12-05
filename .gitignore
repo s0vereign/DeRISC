@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DeRISC: datasets and run outputs are rebuilt by scripts, never committed
+/data/
+/runs/

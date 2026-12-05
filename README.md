@@ -1,2 +1,2 @@
-# RISCformer
+# DeRISC
 TBD
