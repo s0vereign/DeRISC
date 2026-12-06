@@ -12,7 +12,7 @@ class Results:
 
 SANDBOX = "derisc-sandbox"
 
-def compile_object(source : str, flags=("-O0",)) -> bytes | None:
+def compile_object(source : str) -> bytes | None:
     """
     Compile C source function to RISC-V object file. Returns the .o bytes, or None on error
     """
