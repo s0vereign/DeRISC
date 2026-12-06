@@ -78,4 +78,29 @@ def build_executable(source : str, flags = ("-O0",)) -> bytes | None:
         return None
     return proc.stdout
 
-#def run(executable: bytes, args=(), stdin="", timeout_s=5) -> Result
+
+def run(executable: bytes, timeout_s: int = 5) -> Results:
+    """
+    Run a static RISC-V executable under qemu inside the sandbox.
+    Returns its exit code, its output, and whether it was stopped by the time limit.
+    """
+
+    # Save the program, make it executable, run it under qemu with a time limit
+    script = (
+        "d=$(mktemp -d) && cd $d && cat > t && chmod +x t && "
+        f"timeout {timeout_s} qemu-riscv64 ./t"
+    )
+
+    proc = subprocess.run(
+        ["docker", "exec", "-i", SANDBOX, "sh", "-c", script],
+        input=executable,
+        capture_output=True,
+        timeout=timeout_s + 10,
+    )
+
+    return Results(
+        returncode=proc.returncode,
+        stdout=proc.stdout.decode(errors="replace"),
+        stderr=proc.stderr.decode(errors="replace"),
+        timed_out=proc.returncode == 124,
+    )

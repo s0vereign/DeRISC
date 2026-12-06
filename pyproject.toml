@@ -37,6 +37,7 @@ packages = ["src/derisc"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+markers = ["docker: needs the derisc-sandbox container running"]
 
 [tool.ruff]
 line-length = 100
