@@ -72,8 +72,6 @@ def build_executable(source : str, flags = ("-O0",)) -> bytes | None:
         timeout = 30
     )
 
-    print(proc.stderr.decode())
-
     if proc.returncode!=0:
         return None
     return proc.stdout
