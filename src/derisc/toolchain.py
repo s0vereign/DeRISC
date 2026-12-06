@@ -55,7 +55,7 @@ def disassemble(obj : bytes, function : str) -> str:
     return proc.stdout.decode()
 
 
-def build_executable(source : str, flags = ("-O0",)) -> bytes | None:
+def build_executable(source : str) -> bytes | None:
     """
     Compile and link C source (with a main) into a static RISC-V executable.
     Returns the executable bytes, or None on error.
